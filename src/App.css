@@ -1,0 +1,250 @@
+.app-container {
+  min-height: 100vh;
+  color: #172033;
+}
+
+.header {
+  padding: 22px clamp(20px, 5vw, 72px);
+  color: #fff;
+  background: #2f2a78;
+  box-shadow: 0 4px 18px rgb(36 31 96 / 18%);
+}
+
+.header h1 {
+  max-width: 1120px;
+  margin: 0 auto;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.main-container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 32px auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(360px, 1.25fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.passwords-form-section,
+.passwords-section {
+  background: rgb(255 255 255 / 82%);
+  border: 1px solid #e7e8f1;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(54 46 115 / 8%);
+}
+
+.passwords-form-section {
+  padding: 24px;
+}
+
+.passwords-form-section h3,
+.passwords-header h3 {
+  margin: 0 0 18px;
+  color: #29245e;
+  font-size: 1.1rem;
+}
+
+.passwords-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d9daea;
+  border-radius: 9px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.passwords-form input,
+.passwords-header input {
+  height: 44px;
+  padding: 0 13px;
+}
+
+input::placeholder {
+  color: #969aab;
+}
+
+input:focus {
+  border-color: #7771bd;
+  box-shadow: 0 0 0 3px rgb(119 113 189 / 14%);
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.passwords-form button {
+  height: 44px;
+  margin-top: 4px;
+  color: #fff;
+  background: #5a54a7;
+}
+
+.passwords-form button:hover,
+.passwords-list button:hover {
+  background: #474183;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.passwords-section {
+  padding: 24px;
+}
+
+.passwords-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ededf4;
+}
+
+.passwords-header h3 {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.passwords-header input {
+  max-width: 220px;
+}
+
+.show-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+  color: #65697a;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.show-password-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #5a54a7;
+  cursor: pointer;
+}
+
+.passwords-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.passwords-list li {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #ececf4;
+  border-radius: 12px;
+  background: #fafaff;
+}
+
+.passwords-list p {
+  margin: 0;
+  color: #4e5264;
+  font-size: 0.92rem;
+}
+
+.passwords-list p:nth-child(1),
+.passwords-list p:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.passwords-list p:nth-child(3),
+.passwords-list label {
+  grid-column: 1 / -1;
+}
+
+.passwords-list p:nth-of-type(3) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  grid-column: 1 / 3;
+}
+
+.passwords-list button {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  min-width: 72px;
+  padding: 0 12px;
+  color: #fff;
+  background: #d94f70;
+}
+
+.passwords-list button:hover {
+  background: #bd3f60;
+}
+
+.passwords-list > .empty-state {
+  display: block;
+  padding: 44px 16px;
+  border: 1px dashed #d8d9e8;
+  border-radius: 12px;
+  color: #85899b;
+  text-align: center;
+  background: #fafaff;
+}
+
+@media (max-width: 760px) {
+  .main-container {
+    grid-template-columns: 1fr;
+  }
+
+  .passwords-header {
+    align-items: stretch;
+  }
+
+  .passwords-header input {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container {
+    width: min(100% - 24px, 1120px);
+    margin-top: 20px;
+  }
+
+  .passwords-form-section,
+  .passwords-section {
+    padding: 18px;
+  }
+
+  .passwords-header {
+    flex-direction: column;
+  }
+
+  .passwords-header input {
+    max-width: none;
+  }
+
+  .passwords-list li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .passwords-list button {
+    grid-column: 2;
+  }
+}
